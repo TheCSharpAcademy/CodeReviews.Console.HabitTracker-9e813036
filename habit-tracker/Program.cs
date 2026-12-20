@@ -54,16 +54,8 @@ public class Program
 
             using (var transaction = connection.BeginTransaction())
             {
-                Random rnd = new Random();
-                int[] quantities = new int[100];
-                var fechas = new List<DateTime>();
-                DateTime fechaInicio = new DateTime(2026, 1, 1);
-                for (int i = 0; i < quantities.Length; i++)
-                {
-                    quantities[i] = rnd.Next(0, 100);
-                    DateTime fecha = fechaInicio.AddDays(quantities[i]);
-                    fechas.Add(fecha);
-                }
+                int[] quantities = { 6, 8, 7, 10, 9, 8, 7, 25, 12, 15, 20, 18, 22, 30 };
+
                 for (int index = 0; index < quantities.Length; index++)
                 {
                     var insertCmd = connection.CreateCommand();
@@ -72,7 +64,7 @@ public class Program
                         "INSERT INTO drinking_water (Date, Quantity) VALUES ($date, $quantity);";
                     insertCmd.Parameters.AddWithValue(
                         "$date",
-                        fechas[index].ToString("dd-MM-yy"));
+                        DateTime.Now.AddDays(-(quantities.Length - 1 - index)).ToString("dd-MM-yy"));
                     insertCmd.Parameters.AddWithValue("$quantity", quantities[index]);
                     insertCmd.ExecuteNonQuery();
                 }
@@ -83,6 +75,7 @@ public class Program
     }
     static void GetUserInput()
     {
+        //Console.Clear();
         bool closeApp = false;
         while (closeApp == false)
         {

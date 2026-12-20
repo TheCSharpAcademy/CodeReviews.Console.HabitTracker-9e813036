@@ -116,7 +116,7 @@ public class Tests
                 count = Convert.ToInt64(countCommand.ExecuteScalar());
             }
 
-            Assert.That(count, Is.EqualTo(100));
+            Assert.That(count, Is.EqualTo(7));
         }
         finally
         {
@@ -133,31 +133,7 @@ public class Tests
 
         try
         {
-            using (var connection = new Microsoft.Data.Sqlite.SqliteConnection(connectionString))
-            {
-                connection.Open();
-
-                var setupCommand = connection.CreateCommand();
-                setupCommand.CommandText =
-                    """
-                    CREATE TABLE drinking_water (
-                        Id INTEGER PRIMARY KEY AUTOINCREMENT,
-                        Date TEXT,
-                        Quantity INTEGER NOT NULL
-                    );
-
-                    INSERT INTO drinking_water (Date, Quantity) VALUES
-                        ('01-01-26', 1),
-                        ('02-01-26', 2),
-                        ('03-01-26', 3),
-                        ('04-01-26', 4),
-                        ('05-01-26', 5),
-                        ('06-01-26', 6),
-                        ('07-01-26', 7);
-                    """;
-                setupCommand.ExecuteNonQuery();
-            }
-
+            Program.CreateDatabaseAndTable(connectionString);
             Program.SeedDatabase(connectionString);
 
             long count;
